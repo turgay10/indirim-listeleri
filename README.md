@@ -12,7 +12,7 @@ NVDA ekran okuyucusu için Türkçe market indirim listeleri eklentisi.
 
 ## Eklenti güncellemeleri
 
-NVDA açılışı tamamlandıktan yaklaşık 30 saniye sonra ve ardından saatte bir GitHub'daki yeni kararlı sürüm denetlenir. 0.3.9 ve sonrasında geçici denetim hatalarında birer dakika arayla en fazla üç kısa tekrar yapılır. Başka bir iletişim kutusu açıksa güncelleme sorusu ertelenir; tanılama kayıtları NVDA günlüğüne yazılır. Otomatik denetimi NVDA > Tercihler > Ayarlar > İndirim Listeleri bölümünden açıp kapatabilirsiniz.
+NVDA açılışı tamamlandıktan yaklaşık 30 saniye sonra ve ardından saatte bir GitHub'daki yeni kararlı sürüm denetlenir. 0.3.9 ve sonrasında geçici denetim hatalarında birer dakika arayla en fazla üç kısa tekrar yapılır. Başka bir iletişim kutusu açıksa güncelleme sorusu ertelenir; tanılama kayıtları NVDA günlüğüne yazılır. 0.3.11 ve sonrasında her sorgu taze GitHub sürüm bilgisi ister; ilk otomatik denetimde yeni sürüm bulunmazsa 45 saniye sonra bir kez daha kontrol edilir. Otomatik denetimi NVDA > Tercihler > Ayarlar > İndirim Listeleri bölümünden açıp kapatabilirsiniz.
 
 0.3.7 ve sonrasında otomatik denetim yeni sürüm bulduğunda **Evet/Hayır** iletişim kutusu açılır. Evet ile paket indirilir ve NVDA'nın standart kurulum penceresi açılır. Hayır ile eski sürüm değişmeden devam eder; aynı NVDA oturumunda aynı sürüm tekrar otomatik sorulmaz. Aynı bölümdeki **Eklenti güncellemesini şimdi denetle** komutuyla istediğiniz zaman elle kontrol yapabilirsiniz. F5 ise market verilerini yeniler; eklenti sürümünü güncellemez.
 
