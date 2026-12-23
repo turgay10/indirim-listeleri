@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'packages/indirimListeleri_0.3.6.nvda-addon'
+      - 'packages/indirimListeleri_0.3.7.nvda-addon'
       - '.github/workflows/publish.yml'
   workflow_dispatch:
     inputs:
       version:
-        description: 'Yayımlanacak sürüm (ör. 0.3.6)'
+        description: 'Yayımlanacak sürüm (ör. 0.3.7)'
         required: true
-        default: '0.3.6'
+        default: '0.3.7'
         type: string
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERSION: ${{ inputs.version || '0.3.6' }}
+      VERSION: ${{ inputs.version || '0.3.7' }}
     steps:
       - name: Paketi indir ve doğrula
         shell: bash
@@ -43,6 +43,8 @@ jobs:
             echo "484a13cf50d6548e4269bef7502f7b00174d10a34f98b86f91262d291725cec8  $file" | sha256sum -c -
           elif [[ "$VERSION" == "0.3.6" ]]; then
             echo "33a8054aafb4f47c447ea18939b0a61380f1586eb75999f8568211c6c8335a87  $file" | sha256sum -c -
+          elif [[ "$VERSION" == "0.3.7" ]]; then
+            echo "5c0d08bafb388e43293f3d8b19a9653490b5feca2a404dbf0a18b3a905322932  $file" | sha256sum -c -
           fi
           python3 - "$file" "$VERSION" <<'PY'
           import configparser, sys, zipfile
@@ -68,6 +70,8 @@ jobs:
               notes="Otomatik güncelleme mekanizmasını denemek için yayımlandı. 0.3.4 ile işlevsel olarak aynıdır; yalnızca manifest ve yardım başlığındaki sürüm numarası değiştirildi."
             elif [[ "$VERSION" == "0.3.6" ]]; then
               notes="Otomatik NVDA başlangıç bildirimi için ikinci kontrol sürümü. 0.3.5 ile aynı işlevler; yalnızca manifest ve yardım başlığındaki sürüm numarası değiştirildi."
+            elif [[ "$VERSION" == "0.3.7" ]]; then
+              notes="Yeni sürüm bulunduğunda otomatik olarak Evet/Hayır güncelleme iletişim kutusu açılır. Evet ile indirme ve NVDA standart kurulum penceresi başlar; Hayır ile kurulu sürüm değişmeden devam eder. Aynı NVDA oturumunda aynı sürüm tekrar sorulmaz. Elle denetim seçeneği korunmuştur."
             fi
             gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "İndirim Listeleri ${VERSION}" --notes "$notes" --latest
           fi
