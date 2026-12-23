@@ -2,10 +2,26 @@
 
 NVDA ekran okuyucusu için Türkçe market indirim listeleri eklentisi.
 
-## Sürümler
+## İndir ve kur
 
-Eklentinin yayımlanan paketleri [Sürümler](https://github.com/turgay10/indirim-listeleri/releases) bölümünden indirilebilecektir. Henüz yayımlanmış bir paket bulunmamaktadır.
+[En güncel kararlı sürümü indir](https://github.com/turgay10/indirim-listeleri/releases/latest)
 
-## Güncellemeler
+İlk yayımlanan sürüm: [indirimListeleri_0.3.4.nvda-addon](https://github.com/turgay10/indirim-listeleri/releases/download/v0.3.4/indirimListeleri_0.3.4.nvda-addon).
 
-Otomatik güncelleme desteği, mevcut eklenti paketi ve sürüm bilgisi doğrulanarak bu depoya bağlanacaktır.
+İndirilen paketi NVDA ile açın, standart kurulum ve yeniden başlatma sorularını onaylayın. Ctrl+NVDA+I, İndirim Listeleri penceresini açar.
+
+## Eklenti güncellemeleri
+
+NVDA başladıktan yaklaşık 30 saniye sonra ve ardından saatte bir GitHub'daki yeni kararlı sürüm denetlenir. Otomatik denetimi NVDA > Tercihler > Ayarlar > İndirim Listeleri bölümünden açıp kapatabilirsiniz.
+
+Aynı bölümdeki **Eklenti güncellemesini şimdi denetle** komutuyla elle kontrol yapabilirsiniz. Yeni sürüm bulunduğunda, yalnızca onayınızla indirilip NVDA'nın standart kurulum penceresi açılır. F5 ise market verilerini yeniler; eklenti sürümünü güncellemez.
+
+## Yeni sürüm yayımlama (proje sahibi)
+
+Yeni NVDA eklenti paketini `packages/indirimListeleri_X.Y.Z.nvda-addon` adıyla depoya ekleyin. `manifest.ini` içindeki eklenti kimliği ve sürüm numarası dosya adıyla uyumlu olmalıdır. GitHub Actions'daki **NVDA eklentisini yayımla** iş akışını ilgili sürüm numarasıyla manuel çalıştırın. İş akışı paketi doğrular ve kararlı Release'e yükler; var olan dosyanın üzerine yazmaz.
+
+Eski sürümü değiştirmek yerine yeni ve artan bir sürüm numarası kullanın.
+
+## Uyumluluk
+
+Paket manifestine göre NVDA 2024.1 ve sonrası gereklidir; son test edilen sürüm 2026.1 olarak belirtilmiştir.
