@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'packages/indirimListeleri_0.3.8.nvda-addon'
+      - 'packages/indirimListeleri_0.3.9.nvda-addon'
       - '.github/workflows/publish.yml'
   workflow_dispatch:
     inputs:
       version:
-        description: 'Yayımlanacak sürüm (ör. 0.3.8)'
+        description: 'Yayımlanacak sürüm (ör. 0.3.9)'
         required: true
-        default: '0.3.8'
+        default: '0.3.9'
         type: string
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERSION: ${{ inputs.version || '0.3.8' }}
+      VERSION: ${{ inputs.version || '0.3.9' }}
     steps:
       - name: Paketi indir ve doğrula
         shell: bash
@@ -47,6 +47,8 @@ jobs:
             echo "5c0d08bafb388e43293f3d8b19a9653490b5feca2a404dbf0a18b3a905322932  $file" | sha256sum -c -
           elif [[ "$VERSION" == "0.3.8" ]]; then
             echo "cf712ab6adc961fe02f61b4506e6a78cb973564ac1fec01586e1c6c1c599225e  $file" | sha256sum -c -
+          elif [[ "$VERSION" == "0.3.9" ]]; then
+            echo "1b1a50cf5e0fa2a3e9b59e4bf1742eca85911f8e39dfb087f5532fe2ddf1a9f4  $file" | sha256sum -c -
           fi
           python3 - "$file" "$VERSION" <<'PY'
           import configparser, sys, zipfile
@@ -76,6 +78,8 @@ jobs:
               notes="Yeni sürüm bulunduğunda otomatik olarak Evet/Hayır güncelleme iletişim kutusu açılır. Evet ile indirme ve NVDA standart kurulum penceresi başlar; Hayır ile kurulu sürüm değişmeden devam eder. Aynı NVDA oturumunda aynı sürüm tekrar sorulmaz. Elle denetim seçeneği korunmuştur."
             elif [[ "$VERSION" == "0.3.8" ]]; then
               notes="0.3.7 sürümünde eklenen otomatik güncelleme iletişim kutusunu gerçek NVDA ortamında denemek için sürüm numarası artırıldı. İşlevsel değişiklik yoktur."
+            elif [[ "$VERSION" == "0.3.9" ]]; then
+              notes="Otomatik denetim NVDA açılışının tamamlanmasıyla zamanlanır. Denetim ve iletişim kutusunun aşamaları NVDA günlüğüne kaydedilir. Geçici denetim hatalarında kısa aralıklı tekrar, başka iletişim kutuları açıkken güncelleme sorusunu erteleme ve çakışan zamanlayıcıları engelleme desteği eklendi."
             fi
             gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "İndirim Listeleri ${VERSION}" --notes "$notes" --latest
           fi
