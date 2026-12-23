@@ -1,0 +1,62 @@
+name: NVDA eklentisini yayımla
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/indirimListeleri_0.3.4.nvda-addon'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Yayımlanacak sürüm (ör. 0.3.4)'
+        required: true
+        default: '0.3.4'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-indirim-listeleri
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version || '0.3.4' }}
+    steps:
+      - name: Paketi indir ve doğrula
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          file="indirimListeleri_${VERSION}.nvda-addon"
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/${GH_REPO}/contents/packages/${file}?ref=${GITHUB_SHA}" > "$file"
+          if [[ "$VERSION" == "0.3.4" ]]; then
+            echo "c8a1b1c3706a606161791cb0ba9803d54757d76391081b0c49d626aa8eeac418  $file" | sha256sum -c -
+          fi
+          python3 - "$file" "$VERSION" <<'PY'
+          import configparser, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              parser = configparser.ConfigParser(interpolation=None)
+              parser.read_string("[addon]\n" + z.read("manifest.ini").decode("utf-8-sig"))
+              assert parser["addon"]["name"].strip('"') == "indirimListeleri"
+              assert parser["addon"]["version"].strip('"') == sys.argv[2]
+          PY
+      - name: Kararlı GitHub sürümünü yayımla
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="indirimListeleri_${VERSION}.nvda-addon"
+          tag="v${VERSION}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Sürüm zaten mevcut; hiçbir dosya üzerine yazılmadı."
+            gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fx "$file"
+          else
+            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "İndirim Listeleri ${VERSION}" --notes "NVDA için İndirim Listeleri eklentisinin kararlı sürümü. Kurulum için .nvda-addon paketini indirin. Daha yeni kararlı sürümler GitHub üzerinden eklenti içinden denetlenebilir." --latest
+          fi
